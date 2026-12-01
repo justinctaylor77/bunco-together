@@ -152,6 +152,35 @@
           "gameWin": true
         }
       ]
+    },
+    {
+      "id": "SCNKYD:2",
+      "code": "SCNKYD",
+      "gameNo": 2,
+      "mode": "lightning",
+      "teams": false,
+      "endedAt": 1796165205243,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Robert",
+          "color": "#1F7A63",
+          "points": 57,
+          "rounds": 5,
+          "bunco": 0,
+          "mini": 2,
+          "gameWin": true
+        },
+        {
+          "name": "Connie",
+          "color": "#C45B4A",
+          "points": 37,
+          "rounds": 1,
+          "bunco": 0,
+          "mini": 2,
+          "gameWin": false
+        }
+      ]
     }
   ]
 }
