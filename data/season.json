@@ -333,6 +333,35 @@
           "gameWin": false
         }
       ]
+    },
+    {
+      "id": "3XDCE5:1",
+      "code": "3XDCE5",
+      "gameNo": 1,
+      "mode": "lightning",
+      "teams": false,
+      "endedAt": 1796944513637,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Connie",
+          "color": "#1F7A63",
+          "points": 47,
+          "rounds": 4,
+          "bunco": 0,
+          "mini": 1,
+          "gameWin": true
+        },
+        {
+          "name": "Robert",
+          "color": "#C45B4A",
+          "points": 47,
+          "rounds": 2,
+          "bunco": 1,
+          "mini": 2,
+          "gameWin": false
+        }
+      ]
     }
   ]
 }
