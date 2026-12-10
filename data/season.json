@@ -304,6 +304,35 @@
           "gameWin": false
         }
       ]
+    },
+    {
+      "id": "547RRA:2",
+      "code": "547RRA",
+      "gameNo": 2,
+      "mode": "lightning",
+      "teams": false,
+      "endedAt": 1796943745978,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Robert",
+          "color": "#1F7A63",
+          "points": 58,
+          "rounds": 3,
+          "bunco": 1,
+          "mini": 2,
+          "gameWin": true
+        },
+        {
+          "name": "Connie",
+          "color": "#C45B4A",
+          "points": 34,
+          "rounds": 3,
+          "bunco": 0,
+          "mini": 1,
+          "gameWin": false
+        }
+      ]
     }
   ]
 }
