@@ -10,7 +10,7 @@ const at = Date.parse('2026-11-26T11:00:00-07:00');
 const pl = (name, points, rounds, gameWin, color) => ({ name, color: color || '#1F7A63', points, rounds, bunco: 1, mini: 2, gameWin });
 season.mergeSnapshot({ games: [
   // Nov 26 style: Mom and Connie at the same table; Connie won
-  { id: 'A:1', code: 'AAAAAA', gameNo: 1, mode: 'flash', endedAt: at, players: [pl('Mom', 63, 1, false, '#111111'), pl('Connie', 78, 3, true, '#222222'), pl('John', 48, 2, false)] },
+  { id: 'A:1', code: 'AAAAAA', gameNo: 1, mode: 'flash', endedAt: at, players: [pl('Mon', 63, 1, false, '#111111'), pl('Connie', 78, 3, true, '#222222'), pl('John', 48, 2, false)] },
   { id: 'B:1', code: 'BBBBBB', gameNo: 1, mode: 'flash', endedAt: at + 1e7, players: [pl('Mon', 97, 3, false), pl('GMA', 67, 3, false), pl('JCT', 116, 6, true)] },
   { id: 'C:1', code: 'CCCCCC', gameNo: 1, mode: 'flash', endedAt: at + 2e7, players: [pl('Granny', 25, 0, false), pl('Justin', 27, 0, false)] },
 ] });
