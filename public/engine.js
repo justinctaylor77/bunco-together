@@ -36,7 +36,24 @@
     players.forEach((p) => (P[p.id] = blank(p.id)));
     teams.forEach((t) => (TM[t.id] = blank(t.id)));
     let roundIdx = 0, turn = 0, finished = false;
+    // A Bunco (+21) reaches the target but leaves the round open for that player, like a Mini Bunco,
+    // so the rest of the roll can still be scored. The round closes on their next points entry or "Nothing".
+    let pending = null;
     const events = [];
+    const closeRound = (pid, ev) => {
+      if (ev) ev.cleared = true;
+      if (P[pid]) P[pid].won.push(roundIdx);
+      const tm = settings.teams ? TM[teamOf[pid]] : null;
+      if (tm) tm.won.push(roundIdx);
+      Object.values(P).forEach((x) => (x.round = 0));
+      Object.values(TM).forEach((x) => (x.round = 0));
+      roundIdx++;
+      if (roundIdx >= R.length) finished = true;
+      // House rule: whoever wins the round starts the next one (in teams, the player who rolled it).
+      const wi = order.indexOf(pid);
+      turn = wi >= 0 ? wi : (turn + 1) % order.length;
+      pending = null;
+    };
     for (const e of log) {
       if (finished || !P[e.pid]) continue;
       const pts = entryPoints(e);
@@ -49,20 +66,19 @@
       const prog = tm ? tm.round : p.round;
       const ev = { seq: e.seq, pid: e.pid, tid: tm ? tm.id : null, kind: e.kind, value: e.value, pts, roundIdx, number: R[roundIdx], prog, cleared: false, at: e.at, cid: e.cid };
       if (prog >= T) {
-        ev.cleared = true;
-        p.won.push(roundIdx);
-        if (tm) tm.won.push(roundIdx);
-        Object.values(P).forEach((x) => (x.round = 0));
-        Object.values(TM).forEach((x) => (x.round = 0));
-        roundIdx++;
-        if (roundIdx >= R.length) finished = true;
-        // House rule: whoever wins the round starts the next one (in teams, the player who rolled it).
-        const wi = order.indexOf(e.pid);
-        turn = wi >= 0 ? wi : (turn + 1) % order.length;
+        if (e.kind === 'bunco' || e.kind === 'mini') {
+          // Bunco/Mini on a roll that reaches the target: keep this player rolling; round closes on a points/none entry.
+          if (e.kind === 'bunco' || pending) { pending = e.pid; ev.keepRolling = true; ev.pendingClose = true; }
+          else closeRound(e.pid, ev);
+        } else closeRound(e.pid, ev);
       } else if (e.kind !== 'mini') turn = (turn + 1) % order.length;
       // A Mini Bunco keeps the same player rolling.
       if (e.kind === 'mini' && !ev.cleared) ev.keepRolling = true;
       events.push(ev);
+    }
+    if (game.endedEarly && pending && !finished) {
+      // Game ended while a Bunco round was still open: the bunco roller takes that round.
+      closeRound(pending, null);
     }
     if (game.endedEarly) finished = true;
     const units = settings.teams ? teams.map((t) => TM[t.id]) : players.map((p) => P[p.id]);
@@ -70,7 +86,7 @@
     return {
       target: T, rounds: R, roundCount: R.length,
       roundIdx: Math.min(roundIdx, lastIdx), number: R[Math.min(roundIdx, lastIdx)], finished,
-      currentPid: finished ? null : order[turn], turn, order, players: P, teams: TM, teamOf, units, events,
+      currentPid: finished ? null : (pending || order[turn]), pendingClose: finished ? null : pending, turn, order, players: P, teams: TM, teamOf, units, events,
       last: events[events.length - 1] || null,
       awards: finished ? awards(game, P, TM) : null,
       endedEarly: !!game.endedEarly,

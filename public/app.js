@@ -596,7 +596,7 @@
     const nums = Array.from({ length: T === 21 ? 20 : 10 }, (_, i) => `<button data-act="pts" data-v="${i + 1}">${i + 1}</button>`).join('');
     return `<div class="phone cream-bg" id="turn">${sbar}
       <div class="round-head"><div class="round-kicker">Round ${roundLabel(c)} · ${E.modeName(g.settings.mode)}</div><h1>Rolling for ${E.word(c.number)}</h1>${track('round')}</div>
-      <div class="whose">${av(p)}<div class="meta"><div class="who">${esc(poss(p.name))} roll</div><div class="sub">${c.last && c.last.keepRolling && c.last.pid === p.id ? 'Mini Bunco! Keep rolling' : team ? `For ${esc(team.name)} · one tap` : 'One tap to log it'}</div></div>
+      <div class="whose">${av(p)}<div class="meta"><div class="who">${esc(poss(p.name))} roll</div><div class="sub">${c.last && c.last.keepRolling && c.last.pid === p.id ? (c.pendingClose ? 'Bunco! Add any other points, or tap Nothing to finish the round' : 'Mini Bunco! Keep rolling') : team ? `For ${esc(team.name)} · one tap` : 'One tap to log it'}</div></div>
         <div class="prog"><b>${prog} / ${T}</b><div class="bar"><span style="width:${Math.min(100, (prog / T) * 100)}%"></span></div></div></div>
       <div class="entry">
         <div class="pad">

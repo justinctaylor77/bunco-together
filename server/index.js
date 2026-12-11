@@ -231,7 +231,7 @@ app.post('/api/games/:code/end', (req, res) => {
   const claimed = Array.isArray(b.claims) ? b.claims : [];
   const allowed = isHost(g, b.hostToken) || claimed.some((id) => g.players.some((p) => p.id === id));
   if (!allowed) return res.status(403).json({ error: 'not_allowed' });
-  const c = E.compute(g);
+  const c = E.compute({ ...g, endedEarly: true });
   if (c.roundsPlayed <= 0) {
     g.status = 'cancelled';
     g.endedAt = Date.now();
@@ -251,6 +251,7 @@ app.post('/api/games/:code/end', (req, res) => {
 app.get('/api/season', (req, res) => {
   res.json({ season: season.snapshot(), standings: season.standings() });
 });
+app.get('/api/names', (req, res) => { res.json(season.names()); });
 app.post('/api/season/restore', (req, res) => {
   const snap = req.body && req.body.snapshot;
   const merged = season.mergeSnapshot(snap);

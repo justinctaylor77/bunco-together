@@ -21,6 +21,54 @@ function seasonOver(ts) {
 }
 function nameKey(n) { return String(n || '').trim().toLowerCase().slice(0, 18); }
 
+// ---------- name merges (alias map) ----------
+// config/name-merges.json: { "merges": { "Canonical Name": ["variant", "other variant"] } }
+// Applied when reading (standings, name list); the saved games are never rewritten, so a merge is reversible.
+const ALIAS_FILE = process.env.SEASON_ALIASES_FILE || path.join(__dirname, '..', 'config', 'name-merges.json');
+let aliasMap = new Map(); // nameKey(variant) -> canonical display name
+function loadAliases() {
+  const map = new Map();
+  try {
+    const raw = JSON.parse(fs.readFileSync(ALIAS_FILE, 'utf8'));
+    const merges = (raw && raw.merges) || {};
+    for (const canon of Object.keys(merges)) {
+      const c = String(canon).replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 18);
+      if (!c || !Array.isArray(merges[canon])) continue;
+      map.set(nameKey(c), c);
+      for (const v of merges[canon]) {
+        const k = nameKey(v);
+        if (k && !map.has(k)) map.set(k, c);
+      }
+    }
+  } catch (e) { if (e.code !== 'ENOENT') console.warn('Could not read aliases file:', e.message); }
+  aliasMap = map;
+}
+function canonName(n) {
+  const t = String(n || '').trim();
+  return aliasMap.get(nameKey(t)) || t;
+}
+loadAliases();
+
+// Every distinct person who has played (case-insensitive, merges applied), alphabetical.
+function names() {
+  const byKey = new Map();
+  for (const g of state.games) {
+    for (const p of g.players) {
+      const nm = canonName(p.name); const k = nameKey(nm);
+      if (!k) continue;
+      let row = byKey.get(k);
+      if (!row) { row = { name: nm, games: 0 }; byKey.set(k, row); }
+      else if (!/[A-Z]/.test(row.name) && /[A-Z]/.test(nm)) row.name = nm;
+      row.games++;
+    }
+  }
+  const list = [...byKey.values()].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
+  // Old spellings map to their merged name so a typed variant resolves to the right person.
+  const aliases = {};
+  for (const [k, v] of aliasMap) if (k !== nameKey(v)) aliases[k] = v;
+  return { names: list, aliases };
+}
+
 function empty() { return { version: 1, games: [] }; }
 
 function loadFile() {
@@ -122,16 +170,17 @@ function standings(now) {
   for (const g of state.games) {
     if (!inSeason(g.endedAt)) continue;
     for (const p of g.players) {
-      const k = nameKey(p.name);
+      const pname = canonName(p.name);
+      const k = nameKey(pname);
       if (!k) continue;
       let row = byKey.get(k);
-      if (!row) { row = { key: k, name: p.name, color: p.color, games: 0, rounds: 0, points: 0, bunco: 0, mini: 0 }; byKey.set(k, row); }
+      if (!row) { row = { key: k, name: pname, color: p.color, games: 0, rounds: 0, points: 0, bunco: 0, mini: 0 }; byKey.set(k, row); }
       const nicer = (a, b) => {
         const caps = (n) => /[A-Z]/.test(n || '');
         if (caps(a) && !caps(b)) return a;
         return b || a;
       };
-      row.name = nicer(row.name, p.name);
+      row.name = nicer(row.name, pname);
       if (p.color) row.color = p.color;
       if (p.gameWin) row.games++;
       row.rounds += p.rounds;
@@ -143,7 +192,7 @@ function standings(now) {
   const rows = [...byKey.values()].sort((a, b) => (b.games - a.games) || (b.rounds - a.rounds) || (b.points - a.points) || a.name.localeCompare(b.name));
   const nights = state.games.filter((g) => inSeason(g.endedAt)).map((g) => {
     const winners = g.players.filter((p) => p.gameWin);
-    return { id: g.id, endedAt: g.endedAt, mode: g.mode, winners: winners.map((w) => ({ name: w.name, color: w.color })) };
+    return { id: g.id, endedAt: g.endedAt, mode: g.mode, winners: winners.map((w) => ({ name: canonName(w.name), color: w.color })) };
   });
   return {
     start: SEASON_START, end: SEASON_END, tz: TZ,
@@ -204,5 +253,5 @@ loadRemote().catch(() => {});
 
 module.exports = {
   TZ, SEASON_START, SEASON_END, inSeason, seasonOver, denverDate,
-  snapshot, mergeSnapshot, recordGame, standings,
+  snapshot, mergeSnapshot, recordGame, standings, names, canonName, loadAliases,
 };
