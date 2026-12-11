@@ -53,13 +53,14 @@ loadAliases();
 function names() {
   const byKey = new Map();
   for (const g of state.games) {
+    const seen = new Set();
     for (const p of g.players) {
       const nm = canonName(p.name); const k = nameKey(nm);
       if (!k) continue;
       let row = byKey.get(k);
       if (!row) { row = { name: nm, games: 0 }; byKey.set(k, row); }
       else if (!/[A-Z]/.test(row.name) && /[A-Z]/.test(nm)) row.name = nm;
-      row.games++;
+      if (!seen.has(k)) { row.games++; seen.add(k); } // two spellings of one person in a game count as one
     }
   }
   const list = [...byKey.values()].sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
@@ -169,12 +170,25 @@ function standings(now) {
   const byKey = new Map();
   for (const g of state.games) {
     if (!inSeason(g.endedAt)) continue;
+    // If two spellings of one person were at the same table, fold them into one entry for that game.
+    const merged = new Map();
     for (const p of g.players) {
       const pname = canonName(p.name);
       const k = nameKey(pname);
       if (!k) continue;
+      const exact = nameKey(p.name) === k; // the canonical spelling wins for color
+      const m = merged.get(k);
+      if (!m) merged.set(k, { pname, color: p.color, exact, points: p.points, rounds: p.rounds, bunco: p.bunco, mini: p.mini, gameWin: !!p.gameWin });
+      else {
+        m.points += p.points; m.rounds += p.rounds; m.bunco += p.bunco; m.mini += p.mini;
+        m.gameWin = m.gameWin || !!p.gameWin;
+        if (exact && !m.exact) { m.color = p.color; m.exact = true; }
+      }
+    }
+    for (const [k, p] of merged) {
+      const pname = p.pname;
       let row = byKey.get(k);
-      if (!row) { row = { key: k, name: pname, color: p.color, games: 0, rounds: 0, points: 0, bunco: 0, mini: 0 }; byKey.set(k, row); }
+      if (!row) { row = { key: k, name: pname, color: p.color, games: 0, played: 0, rounds: 0, points: 0, bunco: 0, mini: 0 }; byKey.set(k, row); }
       const nicer = (a, b) => {
         const caps = (n) => /[A-Z]/.test(n || '');
         if (caps(a) && !caps(b)) return a;
@@ -182,6 +196,7 @@ function standings(now) {
       };
       row.name = nicer(row.name, pname);
       if (p.color) row.color = p.color;
+      row.played = (row.played || 0) + 1;
       if (p.gameWin) row.games++;
       row.rounds += p.rounds;
       row.points += p.points;
@@ -191,8 +206,13 @@ function standings(now) {
   }
   const rows = [...byKey.values()].sort((a, b) => (b.games - a.games) || (b.rounds - a.rounds) || (b.points - a.points) || a.name.localeCompare(b.name));
   const nights = state.games.filter((g) => inSeason(g.endedAt)).map((g) => {
-    const winners = g.players.filter((p) => p.gameWin);
-    return { id: g.id, endedAt: g.endedAt, mode: g.mode, winners: winners.map((w) => ({ name: canonName(w.name), color: w.color })) };
+    const seen = new Set(); const winners = [];
+    for (const w of g.players.filter((p) => p.gameWin)) {
+      const name = canonName(w.name); const k = nameKey(name);
+      if (seen.has(k)) continue;
+      seen.add(k); winners.push({ name, color: w.color });
+    }
+    return { id: g.id, endedAt: g.endedAt, mode: g.mode, winners };
   });
   return {
     start: SEASON_START, end: SEASON_END, tz: TZ,
