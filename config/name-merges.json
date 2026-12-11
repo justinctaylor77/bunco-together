@@ -1,7 +1,7 @@
 {
   "merges": {
-    "Connie": ["Mom", "Mon"],
+    "Connie": ["Mon"],
     "Justin": ["JCT"],
-    "Granny Lou": ["GMA", "Granny"]
+    "Granny Lou": ["GMA", "Granny", "Mom"]
   }
 }
