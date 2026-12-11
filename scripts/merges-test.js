@@ -33,7 +33,7 @@ assert.deepEqual(n.names.map((x) => x.name), ['Connie', 'Granny Lou', 'John', 'J
 assert.equal(n.names.find((x) => x.name === 'Connie').games, 2);
 assert.equal(n.aliases.mon, 'Connie'); assert.equal(n.aliases.gma, 'Granny Lou');
 // Two winning aliases in one game: one win, one winner listed
-season.mergeSnapshot({ games: [{ id: 'D:1', code: 'DDDDDD', gameNo: 1, mode: 'flash', endedAt: at + 4e7, players: [pl('Mom', 50, 2, true), pl('Mon', 50, 2, true), pl('John', 10, 0, false)] }] });
+season.mergeSnapshot({ games: [{ id: 'D:1', code: 'DDDDDD', gameNo: 1, mode: 'flash', endedAt: at + 4e7, players: [pl('Connie', 50, 2, true), pl('Mon', 50, 2, true), pl('John', 10, 0, false)] }] });
 const st2 = season.standings(at + 5e7);
 assert.equal(st2.rows.find((r) => r.name === 'Connie').games, 2, 'tie between two spellings is one win');
 assert.equal(st2.nights.find((x) => x.id === 'D:1').winners.length, 1);
