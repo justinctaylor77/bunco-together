@@ -199,6 +199,30 @@ app.post('/api/games/:code/entry', (req, res) => {
   res.json({ ok: true, game: publicGame(g) });
 });
 
+// Correct an earlier entry in place (host, the phone that entered it, or the player's own phone). Totals are re-derived from the log.
+app.post('/api/games/:code/edit', (req, res) => {
+  const g = getGame(req, res); if (!g) return;
+  if (g.status !== 'playing' && g.status !== 'finished') return res.status(409).json({ error: 'not_editable', game: publicGame(g) });
+  const b = req.body || {};
+  if (b.expect !== g.log.length) return res.status(409).json({ error: 'stale', game: publicGame(g) });
+  const entry = g.log.find((x) => x.seq === Number(b.seq));
+  if (!entry) return res.status(404).json({ error: 'no_entry', game: publicGame(g) });
+  const allowed = isHost(g, b.hostToken) || (b.cid && b.cid === entry.cid) || canEnter(g, b, entry.pid);
+  if (!allowed) return res.status(403).json({ error: 'not_allowed' });
+  const kind = String(b.kind), value = kind === 'pts' ? Number(b.value) : 0;
+  if (!E.validEntry(g.settings.mode, kind, value)) return res.status(400).json({ error: 'bad_entry' });
+  entry.kind = kind; entry.value = value; entry.editedAt = Date.now();
+  const after = E.compute(g);
+  if (after.finished) {
+    if (g.status !== 'finished') { g.status = 'finished'; g.endedAt = Date.now(); }
+    season.recordGame(g, after);
+  } else if (g.status === 'finished' && !g.endedEarly) {
+    g.status = 'playing';
+  }
+  broadcast(g);
+  res.json({ ok: true, game: publicGame(g) });
+});
+
 // Undo the last entry (host, or the phone that entered it).
 app.post('/api/games/:code/undo', (req, res) => {
   const g = getGame(req, res); if (!g) return;

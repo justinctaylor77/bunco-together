@@ -274,7 +274,7 @@
     }).join('');
     const add = qk && !exact ? `<div class="pick-row add-new" data-act="addname" data-n="${esc(cleanName(q))}"><div class="avatar sm plus">+</div><div class="nm">Add \u201C${esc(cleanName(q))}\u201D as a new name</div></div>` : '';
     const empty = !list.length && !add ? `<p class="note">${all.length ? 'No match.' : 'No names yet. Type one above to add it.'}</p>` : '';
-    return add + rowsHtml + empty;
+    return rowsHtml + add + empty;
   }
   function openNameSheet(i) {
     S.pickIdx = i;
@@ -407,6 +407,33 @@
     if (r.data && r.data.game) onGame(r.data.game);
     toast(r.status === 403 ? 'Only the host or the phone that entered it can undo' : 'Couldn\u2019t undo, try again');
   }
+  // ---------- correct a score in place ----------
+  const kindOf = (kind, value) => (kind === 'none' ? 'Nothing' : kind === 'mini' ? 'Mini Bunco (+5)' : kind === 'bunco' ? 'Bunco (+21)' : `${value} point${value === 1 ? '' : 's'}`);
+  function editListSheet(pid) {
+    const c = S.comp; const p = pById(pid); if (!p) return;
+    const evs = c.events.filter((e) => e.pid === pid).slice(-10).reverse();
+    const rows = evs.length ? evs.map((e) => `<div class="pick-row edit-row" data-act="editentry" data-seq="${e.seq}" data-p="${pid}"><div class="nm">${esc(kindOf(e.kind, e.value))}<div class="tagline2">Round ${e.roundIdx + 1} \u00B7 ${esc(E.word(e.number))}${e.cleared ? ' \u00B7 won the round' : ''}</div></div><div class="chev">Change \u203A</div></div>`).join('') : '<p class="note">No scores entered yet.</p>';
+    sheet(`<h3>Fix ${esc(poss(p.name))} score</h3><p>${c.players[pid].points} points now. Tap the roll that needs a correction.</p><div class="namelist">${rows}</div>
+      <div class="row"><button class="cta ghost" data-act="sheet-close">Close</button></div>`);
+  }
+  function editPadSheet() {
+    const e = S.edit; const T = E.target(S.game.settings.mode); const p = pById(e.pid);
+    const sel = (k, v) => e.kind === k && (k !== 'pts' || e.value === v) ? 'sel' : '';
+    const nums = Array.from({ length: T }, (_, i) => `<button class="${sel('pts', i + 1)}" data-act="editval" data-k="pts" data-v="${i + 1}">${i + 1}</button>`).join('');
+    const changed = e.kind !== e.orig.kind || (e.kind === 'pts' && e.value !== e.orig.value);
+    sheet(`<h3>${esc(poss(p.name))} roll</h3><p>Was ${esc(kindOf(e.orig.kind, e.orig.value))}. Now: <b>${esc(kindOf(e.kind, e.value))}</b>. Rounds and totals update everywhere.</p>
+      <div class="edit-pad"><div class="nums">${nums}</div><div class="edit-specials"><button class="${sel('none')}" data-act="editval" data-k="none" data-v="0">Nothing</button><button class="${sel('mini')}" data-act="editval" data-k="mini" data-v="0">Mini Bunco +5</button><button class="${sel('bunco')}" data-act="editval" data-k="bunco" data-v="0">Bunco +21</button></div></div>
+      <div class="row"><button class="cta ghost" data-act="editback">Back</button><button class="cta ${changed ? 'gold' : 'ghost'}" data-act="editsave" ${changed ? '' : 'disabled'}>Save correction</button></div>`);
+  }
+  async function saveEdit() {
+    const e = S.edit; if (!e) return; closeSheet();
+    const r = await api('POST', `/api/games/${S.code}/edit`, { cid, hostToken: hostToken(), claims: myClaims(), expect: S.game.log.length, seq: e.seq, kind: e.kind, value: e.value }).catch(() => ({ ok: false, data: {} }));
+    S.edit = null;
+    if (r.ok) { onGame(r.data.game); toast('Score corrected'); return; }
+    if (r.data && r.data.game) onGame(r.data.game);
+    toast(r.status === 403 ? 'Only the host or that player\u2019s phone can correct this' : r.status === 409 ? 'The table changed, try again' : 'Couldn\u2019t save the correction');
+  }
+
   async function rematch() {
     const r = await api('POST', `/api/games/${S.code}/rematch`, { hostToken: hostToken() }).catch(() => ({ ok: false }));
     if (r.ok) onGame(r.data.game); else toast('Couldn\u2019t start the rematch, try again');
@@ -426,11 +453,12 @@
         const won = (S.game.settings.teams ? c.teams[c.teamOf[pid]] : c.players[pid]).won.includes(i);
         cls = won ? 'mine' : done ? 'lost' : now ? 'now' : 'soon';
       } else cls = done ? 'done' : now ? 'now' : 'soon';
-      out += `<span class="tok ${cls}">${n}</span>`;
+      out += `<span class="tok dice ${cls}" data-face="${n}" role="img" aria-label="${E.word(n)}">${n}</span>`;
     });
     return `<div class="track" aria-label="Rounds">${out}</div>`;
   }
   const wonBadges = (won) => `<div class="won-badges">${won.map((i) => `<b>${(S.comp.rounds || E.ROUNDS)[i]}s</b>`).join('')}</div>`;
+  const roundDie = (n) => `<span class="h-die">${die(n, 'round-die')}</span>`;
   const roundLabel = (c) => `${c.roundIdx + 1} of ${c.roundCount}`;
   function leadText(list, key, nameOf) {
     const b = E.leaders(list, key);
@@ -465,7 +493,8 @@
       ${draft && draft.code ? `<a class="join-link" data-act="resume-setup">Finish setting up room ${fmtCode(draft.code)}</a>` : ''}
       <a class="join-link" data-act="go" data-view="join">Have a room code? Join a game</a>
       <button class="season-link" data-act="open-season"><span>Holiday Season standings</span><b>Thanksgiving – Christmas ›</b></button>
-      <div class="start-foot">Played over FaceTime · scored together</div></div>`;
+      <div class="start-foot">Played over FaceTime · scored together</div>
+      <div class="fx-toggle-wrap"><button class="fx-toggle" data-act="fxtoggle">${esc(window.BTTheme ? BTTheme.label() : '')}</button></div></div>`;
   };
 
   V.join = () => {
@@ -580,7 +609,7 @@
     return `<div class="prow ${flash}" data-act="card" data-p="${p.id}" style="${flash ? `--sarah:${p.color}` : ''}">
       <div class="who">${av(p, 'sm')}<div><div class="nm">${esc(p.name)}${up}${myClaims().includes(p.id) ? ' <span style="font-size:10px;color:var(--ink-faint)">(you)</span>' : ''}</div></div></div>
       <div class="stat this-round" aria-label="This round">${c.finished ? '—' : thisRound}</div>
-      <div class="stat">${st.points}</div><div><div class="stat">${st.won.length}</div>${wonBadges(st.won)}</div><div class="stat">${st.mini}</div><div class="stat">${st.bunco}</div></div>`;
+      <div class="stat pts-edit" data-act="editscore" data-p="${p.id}" role="button" aria-label="Correct ${esc(p.name)}\u2019s score">${st.points}<svg class="pen" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 10.5l.6-2.6L8 2l2 2-5.9 5.9z" fill="currentColor"/></svg></div><div><div class="stat">${st.won.length}</div>${wonBadges(st.won)}</div><div class="stat">${st.mini}</div><div class="stat">${st.bunco}</div></div>`;
   }
 
   function lastPlayHTML() {
@@ -619,7 +648,7 @@
     const endBtn = !c.finished ? `<button class="end-link" data-act="end-game">End game</button>` : '';
     const me = myClaims().map((id) => pById(id)).filter(Boolean).map((p) => p.name).join(' & ');
     return `<div class="phone felt-bg">${sbar}<div class="table-wrap">
-      <div class="table-head"><div class="kicker">${kicker}</div><h1>${c.finished ? 'That\u2019s the game!' : `Rolling for ${E.word(c.number)}`}</h1></div>
+      <div class="table-head"><div class="kicker">${kicker}</div><h1>${c.finished ? 'That\u2019s the game!' : `${roundDie(c.number)}Rolling for ${E.word(c.number)}`}</h1></div>
       ${track('round')}
       <div class="roomline"><button class="roompill" data-act="sharesheet">Room <b>${fmtCode(g.code)}</b> · Invite</button>
         ${S.conn ? '' : '<span class="roompill off" id="connpill">Reconnecting…</span>'}
@@ -642,7 +671,7 @@
     const team = g.settings.teams ? tById(c.teamOf[p.id]) : null;
     const nums = Array.from({ length: T === 21 ? 20 : 10 }, (_, i) => `<button data-act="pts" data-v="${i + 1}">${i + 1}</button>`).join('');
     return `<div class="phone cream-bg" id="turn">${sbar}
-      <div class="round-head"><div class="round-kicker">Round ${roundLabel(c)} · ${E.modeName(g.settings.mode)}</div><h1>Rolling for ${E.word(c.number)}</h1>${track('round')}</div>
+      <div class="round-head"><div class="round-kicker">Round ${roundLabel(c)} · ${E.modeName(g.settings.mode)}</div><h1>${roundDie(c.number)}Rolling for ${E.word(c.number)}</h1>${track('round')}</div>
       <div class="whose">${av(p)}<div class="meta"><div class="who">${esc(poss(p.name))} roll</div><div class="sub">${c.last && c.last.keepRolling && c.last.pid === p.id ? (c.pendingClose ? 'Bunco! Add any other points, or tap Nothing to finish the round' : 'Mini Bunco! Keep rolling') : team ? `For ${esc(team.name)} · one tap` : 'One tap to log it'}</div></div>
         <div class="prog"><b>${prog} / ${T}</b><div class="bar"><span style="width:${Math.min(100, (prog / T) * 100)}%"></span></div></div></div>
       <div class="entry">
@@ -650,7 +679,7 @@
           <div class="nums ${T === 10 ? 'flash10' : ''}">${nums}</div>
           ${T === 21 ? '<div class="n21-wrap"><button data-act="pts" data-v="21">21</button></div>' : ''}
           <div class="specials"><button class="btn-mini" data-act="mini"><span class="lbl">Mini Bunco</span><span class="hint">3 of a kind, not ${c.number}s</span><span class="pts">worth 5</span></button>
-            <button class="btn-bunco" data-act="bunco"><span class="lbl">Bunco</span><span class="hint">three ${c.number}s</span><span class="pts">worth 21</span></button></div>
+            <button class="btn-bunco" data-act="bunco"><span class="lbl">Bunco</span><span class="hint">three ${c.number}s ${die(c.number, 'hint-die')}</span><span class="pts">worth 21</span></button></div>
         </div>
         <button class="nothing" data-act="none">Nothing</button>
         <a class="view-table" data-act="go" data-view="table">View the table</a>
@@ -895,6 +924,12 @@
     share: () => share(S.code || (S.setup && S.setup.code)),
     sharesheet: () => shareSheet(false),
     'sheet-close': () => closeSheet(),
+    fxtoggle: () => { if (window.BTTheme) { BTTheme.toggle(); render(); } },
+    editscore: (t) => editListSheet(t.dataset.p),
+    editentry: (t) => { const ev = S.comp.events.find((x) => x.seq === Number(t.dataset.seq)); if (!ev) return; S.edit = { seq: ev.seq, pid: ev.pid, kind: ev.kind, value: ev.kind === 'pts' ? ev.value : 0, orig: { kind: ev.kind, value: ev.kind === 'pts' ? ev.value : 0 } }; editPadSheet(); },
+    editval: (t) => { S.edit.kind = t.dataset.k; S.edit.value = Number(t.dataset.v); editPadSheet(); },
+    editback: () => editListSheet(S.edit.pid),
+    editsave: () => saveEdit(),
     pickname: (t) => openNameSheet(Number(t.dataset.i)),
     usename: (t) => setPlayerName(t.dataset.n),
     addname: (t) => setPlayerName(t.dataset.n),

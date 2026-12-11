@@ -1,0 +1,25 @@
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bt-names-'));
+process.env.SEASON_FILE = path.join(dir, 'season.json');
+process.env.SEASON_ALIASES_FILE = path.join(dir, 'merges.json');
+fs.writeFileSync(process.env.SEASON_ALIASES_FILE, JSON.stringify({ merges: { Justin: ['JCT', 'justin c'], Mom: ['Mon'] } }));
+const season = require('../server/season');
+const at = Date.parse('2026-12-05T19:00:00-07:00');
+const game = (id, names, winner) => ({ id, code: 'ABC123', gameNo: 1, mode: 'flash', endedAt: at, players: names.map((name, i) => ({ name, color: '#1F7A63', points: 30 - i, rounds: 2, bunco: 0, mini: 0, gameWin: name === winner })) });
+season.mergeSnapshot({ games: [game('A:1', ['Justin', 'Mon', 'Sarah'], 'Justin'), game('B:1', ['JCT', 'mom', 'sarah'], 'JCT')] });
+const n = season.names();
+assert.deepEqual(n.names.map((x) => x.name), ['Justin', 'Mom', 'Sarah'], 'merged, case-insensitive, sorted');
+assert.equal(n.names[0].games, 2);
+assert.equal(n.aliases.jct, 'Justin');
+const st = season.standings(at);
+assert.equal(st.rows.length, 3);
+const j = st.rows.find((r) => r.name === 'Justin');
+assert.equal(j.games, 2, 'merged wins combine');
+assert.equal(j.rounds, 4);
+assert.ok(st.nights.every((x) => x.winners[0].name === 'Justin'));
+// raw data is never rewritten by merges
+assert.ok(season.snapshot().games.some((g) => g.players.some((p) => p.name === 'JCT')));
+console.log('names tests passed');
