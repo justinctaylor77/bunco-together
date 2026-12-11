@@ -362,6 +362,44 @@
           "gameWin": false
         }
       ]
+    },
+    {
+      "id": "N7KTER:1",
+      "code": "N7KTER",
+      "gameNo": 1,
+      "mode": "flash",
+      "teams": false,
+      "endedAt": 1796951955852,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Mon",
+          "color": "#1F7A63",
+          "points": 97,
+          "rounds": 3,
+          "bunco": 2,
+          "mini": 4,
+          "gameWin": false
+        },
+        {
+          "name": "GMA",
+          "color": "#C45B4A",
+          "points": 67,
+          "rounds": 3,
+          "bunco": 0,
+          "mini": 4,
+          "gameWin": false
+        },
+        {
+          "name": "JCT",
+          "color": "#C48E10",
+          "points": 116,
+          "rounds": 6,
+          "bunco": 3,
+          "mini": 1,
+          "gameWin": true
+        }
+      ]
     }
   ]
 }
