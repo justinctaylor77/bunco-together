@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUNCO Together — Holiday Season Mockups</title>
+<style>
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: block;
+  src: url("../public/fonts/fraunces.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-weight: 700;
+  font-display: block;
+  src: url("../public/fonts/fraunces-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url("../public/fonts/nunito.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lilita One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../public/fonts/lilita-one-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Great Vibes";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("../public/fonts/great-vibes-400.woff2") format("woff2");
+}
+
+:root {
+  --cream: #F3EADA;
+  --cream-deep: #E7D9C3;
+  --paper: #FFFBF4;
+  --ink: #1A1612;
+  --ink-soft: #5C5348;
+  --ink-faint: #8A8074;
+  --line: #E5D8C4;
+  --felt: #165A43;
+  --felt-mid: #1A684E;
+  --felt-deep: #0C3B2C;
+  --gold: #C48E10;
+  --gold-bright: #F0C14B;
+  --gold-soft: #F8E4A8;
+  --coral: #E14A3A;
+  --coral-deep: #C13225;
+  --teal: #1F7A63;
+  --violet: #6B5C9E;
+  --sky: #3D7EA6;
+  --justin: #1F7A63;
+  --julie: #B5487A;
+  --levi: #3D7EA6;
+  --sarah: #C45B4A;
+  --mike: #C48E10;
+  --mom: #6B5C9E;
+  --phone-w: 390px;
+  --phone-h: 844px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #d9cbb3; }
+body {
+  font-family: "Nunito", "Segoe UI", sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button { font-family: inherit; color: inherit; border: 0; background: none; }
+
+.page-intro {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 12px;
+  text-align: center;
+}
+.page-intro h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.page-intro p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px 40px;
+  justify-content: center;
+  padding: 28px 24px 80px;
+}
+figure.shot { margin: 0; width: var(--phone-w); }
+figure.shot figcaption {
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.phone {
+  position: relative;
+  width: var(--phone-w);
+  height: var(--phone-h);
+  overflow: hidden;
+  color: #F6EFE2;
+  box-shadow: 0 30px 60px rgba(26, 22, 18, 0.22);
+  isolation: isolate;
+  background:
+    radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1.2px),
+    linear-gradient(180deg, rgba(255,255,255,0.07), transparent 28%, rgba(0,0,0,0.16)),
+    var(--felt);
+  background-size: 5px 5px, 100% 100%, auto;
+}
+
+/* Trophy screen: deeper felt, warmer gold glow */
+.phone.trophy-bg {
+  background:
+    radial-gradient(circle at 50% 26%, rgba(240,193,75,0.34), transparent 44%),
+    radial-gradient(rgba(255,255,255,0.045) 1px, transparent 1.2px),
+    linear-gradient(180deg, #1A684E 0%, var(--felt-deep) 48%, #08271D 100%);
+  background-size: auto, 5px 5px, auto;
+}
+
+.status {
+  height: 50px;
+  padding: 16px 28px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  position: relative;
+  z-index: 5;
+  color: #F6EFE2;
+}
+.sys { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+.signal {
+  width: 18px; height: 10px;
+  background:
+    linear-gradient(to right,
+      currentColor 0 3px, transparent 3px 5px,
+      currentColor 5px 8px, transparent 8px 10px,
+      currentColor 10px 13px, transparent 13px 15px,
+      currentColor 15px 18px);
+  clip-path: polygon(0 100%, 22% 100%, 22% 70%, 44% 70%, 44% 45%, 66% 45%, 66% 22%, 100% 22%, 100% 100%);
+  opacity: 0.9;
+}
+.wifi {
+  width: 16px; height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50% 50% 0 0;
+  border-bottom: 0;
+  position: relative;
+  opacity: 0.9;
+  transform: scale(0.85);
+}
+.wifi::after {
+  content: "";
+  position: absolute;
+  width: 4px; height: 4px;
+  background: currentColor;
+  border-radius: 50%;
+  left: 4px; bottom: -1px;
+}
+.battery {
+  width: 24px; height: 11px;
+  border: 1.6px solid currentColor;
+  border-radius: 3px;
+  position: relative;
+  opacity: 0.9;
+}
+.battery::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 7px 1.5px 1.5px;
+  background: currentColor;
+  border-radius: 1px;
+}
+.battery::after {
+  content: "";
+  position: absolute;
+  right: -4px; top: 2.5px;
+  width: 2px; height: 5px;
+  background: currentColor;
+  border-radius: 0 1px 1px 0;
+  opacity: 0.7;
+}
+.home-bar {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 128px;
+  height: 5px;
+  background: rgba(255,255,255,0.38);
+  border-radius: 99px;
+  z-index: 6;
+}
+
+/* ===== Shared chrome ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 16px 0;
+  min-height: 36px;
+  position: relative;
+  z-index: 5;
+}
+.back {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.10);
+  color: #FFFBF4;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 700;
+  flex: 0 0 36px;
+}
+.mini-lockup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1;
+  pointer-events: none;
+}
+.mini-lockup .bunco {
+  font-family: "Lilita One", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  color: #FFFBF4;
+}
+.mini-lockup .together {
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--gold-bright);
+  letter-spacing: 0.01em;
+}
+.chip {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(248,228,168,0.16);
+  color: var(--gold-soft);
+  border: 1px solid rgba(248,228,168,0.28);
+  padding: 6px 9px;
+  border-radius: 99px;
+  flex: 0 0 auto;
+  text-align: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #FFFBF4;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  flex: 0 0 34px;
+}
+.avatar.justin { background: var(--justin); }
+.avatar.julie { background: var(--julie); }
+.avatar.levi { background: var(--levi); }
+.avatar.sarah { background: var(--sarah); }
+.avatar.mike { background: var(--mike); color: #1A1612; }
+.avatar.mom { background: var(--mom); }
+.avatar.lg {
+  width: 56px; height: 56px; flex-basis: 56px;
+  font-size: 22px;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  box-shadow: 0 0 0 3px rgba(240,193,75,0.45), 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.cta {
+  width: 100%;
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.15;
+}
+.cta.gold {
+  background: var(--gold-bright);
+  color: var(--ink);
+  box-shadow: 0 6px 0 #C48E10;
+}
+.cta.cream {
+  background: var(--paper);
+  color: var(--felt-deep);
+  box-shadow: 0 6px 16px rgba(12,59,44,0.18);
+}
+.cta.ghost {
+  background: rgba(255,255,255,0.10);
+  color: #F6EFE2;
+  box-shadow: none;
+  border: 1px solid rgba(248,228,168,0.22);
+}
+.actions {
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+/* ===== SCREEN 1: Leaderboard ===== */
+.season-head {
+  text-align: center;
+  padding: 8px 20px 0;
+}
+.season-head .kicker {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.season-head h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #FFFBF4;
+  line-height: 1.05;
+  margin: 3px 0 5px;
+}
+.season-head .sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(246,239,226,0.78);
+}
+
+.tabs {
+  margin: 12px 18px 10px;
+  background: rgba(0,0,0,0.22);
+  border: 1px solid rgba(248,228,168,0.16);
+  border-radius: 14px;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.tab {
+  text-align: center;
+  padding: 7px 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  border-radius: 11px;
+  color: rgba(246,239,226,0.55);
+  letter-spacing: 0.01em;
+}
+.tab.on {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.16);
+}
+
+.board {
+  margin: 0 16px;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 8px 6px 6px;
+  box-shadow: 0 10px 24px rgba(12,59,44,0.22);
+}
+.bh, .brow {
+  display: grid;
+  grid-template-columns: 26px 1.15fr 62px 42px 48px;
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+.bh {
+  padding: 2px 6px 6px 4px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.bh .c-who { text-align: left; padding-left: 40px; }
+.brow {
+  padding: 6px 6px 6px 4px;
+  border-top: 1px solid var(--line);
+  min-height: 50px;
+}
+.brow.first {
+  border-top: 0;
+  background: linear-gradient(90deg, rgba(240,193,75,0.28), rgba(248,228,168,0.14) 70%, transparent);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px rgba(196,142,16,0.28);
+}
+.c-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.rank-num {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.c-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  font-weight: 800;
+  font-size: 13.5px;
+  letter-spacing: -0.01em;
+  padding-left: 2px;
+  min-width: 0;
+}
+.c-who span.name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-nr, .c-pts, .c-bm {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+}
+.c-nr { color: var(--ink); }
+.c-nr b { color: var(--teal); }
+.c-pts { color: var(--ink); }
+.brow.first .c-pts { font-size: 16px; }
+.c-bm { color: var(--ink-soft); font-size: 13px; }
+.brow.first .c-bm { color: var(--ink-soft); }
+.win-rounds { color: var(--gold) !important; }
+.win-points { color: var(--teal) !important; }
+.win-bunco { color: var(--coral) !important; }
+.win-mini { color: #6B5C9E !important; }
+
+.crown {
+  width: 22px;
+  height: 18px;
+  display: block;
+  filter: drop-shadow(0 1px 0 rgba(140,96,8,0.25));
+}
+
+.nights {
+  margin: 10px 16px 11px;
+  background: rgba(0,0,0,0.18);
+  border: 1px solid rgba(248,228,168,0.16);
+  border-radius: 16px;
+  padding: 9px 10px 10px;
+}
+.nights .label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  text-align: center;
+  margin-bottom: 8px;
+}
+.nights-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0;
+  position: relative;
+}
+.nights-row::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 16px;
+  height: 1.5px;
+  background: rgba(248,228,168,0.28);
+  z-index: 0;
+}
+.night {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+.night .avatar { width: 30px; height: 30px; flex-basis: 30px; font-size: 11px; box-shadow: 0 0 0 3px #0F4A38; }
+.night .when {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  line-height: 1.2;
+  min-height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.night .who {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #FFFBF4;
+  line-height: 1;
+}
+
+#leaderboard .actions { margin-top: 0; padding-bottom: 0; }
+
+/* ===== SCREEN 2: Trophy ===== */
+.trophy-art {
+  position: relative;
+  height: 196px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: -4px;
+  z-index: 2;
+}
+.rays {
+  position: absolute;
+  width: 640px; height: 640px;
+  left: 50%; top: 42%;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(248,228,168,0) 0 12deg,
+    rgba(248,228,168,0.11) 12deg 15deg
+  );
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 0;
+}
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.sparkle {
+  position: absolute;
+  width: var(--s, 10px);
+  height: var(--s, 10px);
+  color: var(--gold-soft);
+  opacity: 0.85;
+}
+.sparkle svg { width: 100%; height: 100%; display: block; }
+.trophy-svg {
+  width: 168px;
+  height: 188px;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 14px 18px rgba(0,0,0,0.28));
+}
+
+.champ-block {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2px 20px 0;
+}
+.ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-bright);
+  color: var(--ink);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 99px;
+  box-shadow: 0 4px 0 #C48E10;
+  margin-bottom: 8px;
+}
+.champ-block h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  color: #FFFBF4;
+}
+.champ-who {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 8px 0 6px;
+}
+.champ-who .nm {
+  text-align: left;
+}
+.champ-who .nm .label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.champ-who .nm .name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #FFFBF4;
+  line-height: 1;
+}
+.champ-stats {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(246,239,226,0.82);
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+}
+.champ-stats b {
+  color: var(--gold-soft);
+  font-weight: 800;
+}
+
+.awards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 16px 12px;
+  position: relative;
+  z-index: 2;
+}
+.award {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 9px 8px 10px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(12,59,44,0.18);
+  border-top: 4px solid var(--accent, var(--gold));
+}
+.award.rounds { --accent: var(--gold); }
+.award.points { --accent: var(--teal); }
+.award.buncos { --accent: var(--coral); }
+.award.minis { --accent: #6B5C9E; }
+.award .cat {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  line-height: 1.25;
+}
+.award .avatar {
+  margin: 6px auto 3px;
+  width: 32px; height: 32px; flex-basis: 32px; font-size: 12px;
+}
+.award .who {
+  font-weight: 800;
+  font-size: 13px;
+}
+.award .num {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-top: 1px;
+}
+.award .unit {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+#trophy .actions { position: relative; z-index: 2; }
+
+/* Isolated screenshot mode: one phone, no gallery chrome, no drop shadow */
+body.shot {
+  background: #000;
+  margin: 0;
+}
+body.shot .page-intro,
+body.shot figcaption,
+body.shot figure.shot:not(.target) { display: none; }
+body.shot .gallery { padding: 0; gap: 0; display: block; }
+body.shot figure.shot.target { width: 390px; }
+body.shot .phone { box-shadow: none; }
+</style>
+</head>
+<body>
+  <div class="page-intro">
+    <h1>Holiday Season mockups</h1>
+    <p>Sample preview for BUNCO Together — not live, not deployed.</p>
+  </div>
+
+  <div class="gallery">
+    <figure class="shot" id="fig-leaderboard">
+      <figcaption>Screen 1 · Holiday Season Leaderboard</figcaption>
+      <div class="phone" id="leaderboard">
+        <div class="status"><span class="time">9:41</span><div class="sys"><span class="signal"></span><span class="wifi"></span><span class="battery"></span></div></div>
+        <div class="topbar">
+          <div class="back" aria-hidden="true">‹</div>
+          <div class="mini-lockup"><span class="bunco">BUNCO</span><span class="together">Together</span></div>
+          <div class="chip">Sample preview</div>
+        </div>
+        <header class="season-head">
+          <div class="kicker">Family season standings</div>
+          <h1>Holiday Season 2026</h1>
+          <div class="sub">Thanksgiving – Christmas · 4 Game Nights</div>
+        </header>
+        <div class="tabs" role="tablist">
+          <div class="tab on">Standings</div>
+          <div class="tab">Game Nights</div>
+        </div>
+        <div class="board">
+          <div class="bh">
+            <span class="c-rank"></span>
+            <span class="c-who">Player</span>
+            <span class="c-nr">Nights / Rds</span>
+            <span class="c-pts">Pts</span>
+            <span class="c-bm">B · M</span>
+          </div>
+          <div class="brow first">
+            <div class="c-rank">
+              <svg class="crown" viewBox="0 0 22 18" aria-label="1st place">
+                <path d="M1.8 14.2h18.4c.5 0 .9-.4.8-1L19.2 6.2c-.1-.5-.7-.6-1-.3L15.2 8.5 11.8 1.7c-.2-.5-.9-.5-1.1 0L7.3 8.5 4.3 5.9c-.3-.3-.9-.2-1 .3L1 13.2c-.1.6.3 1 .8 1Z" fill="#A3740C"/>
+                <path d="M2.2 13.7h17.6c.35 0 .6-.3.55-.55L18.8 6.6c0-.25-.35-.35-.5-.15l-3.1 2.5-3.5-7c-.15-.3-.5-.3-.65 0l-3.5 7-3.1-2.5c-.15-.2-.5-.1-.5.15L2.7 13.15c0 .25.2.55.55.55Z" fill="#F0C14B"/>
+                <path d="M7.4 8.6 10.75 2.2 14.1 8.6 18.4 5.2 17.2 11.2H4.3L5.6 5.2Z" fill="#F8E4A8"/>
+                <rect x="1.8" y="13.6" width="18.4" height="3.2" rx="0.9" fill="#C48E10"/>
+                <rect x="2.2" y="13.7" width="17.6" height="2" rx="0.7" fill="#F8E4A8"/>
+                <circle cx="11" cy="7.2" r="1.2" fill="#FFF6D4"/>
+                <circle cx="5.2" cy="8.6" r="0.85" fill="#FFF6D4"/>
+                <circle cx="16.8" cy="8.6" r="0.85" fill="#FFF6D4"/>
+              </svg>
+            </div>
+            <div class="c-who"><div class="avatar justin">J</div><span class="name">Justin</span></div>
+            <div class="c-nr"><b>2</b> / <span class="win-rounds">29</span></div>
+            <div class="c-pts win-points">612</div>
+            <div class="c-bm">5 · 6</div>
+          </div>
+          <div class="brow">
+            <div class="c-rank"><span class="rank-num">2</span></div>
+            <div class="c-who"><div class="avatar julie">J</div><span class="name">Julie</span></div>
+            <div class="c-nr"><b>1</b> / 7</div>
+            <div class="c-pts">548</div>
+            <div class="c-bm">3 · <span class="win-mini">9</span></div>
+          </div>
+          <div class="brow">
+            <div class="c-rank"><span class="rank-num">3</span></div>
+            <div class="c-who"><div class="avatar levi">L</div><span class="name">Levi</span></div>
+            <div class="c-nr"><b>1</b> / 5</div>
+            <div class="c-pts">501</div>
+            <div class="c-bm">2 · 7</div>
+          </div>
+          <div class="brow">
+            <div class="c-rank"><span class="rank-num">4</span></div>
+            <div class="c-who"><div class="avatar sarah">S</div><span class="name">Sarah</span></div>
+            <div class="c-nr"><b>0</b> / 4</div>
+            <div class="c-pts">479</div>
+            <div class="c-bm"><span class="win-bunco">6</span> · 4</div>
+          </div>
+          <div class="brow">
+            <div class="c-rank"><span class="rank-num">5</span></div>
+            <div class="c-who"><div class="avatar mike">M</div><span class="name">Mike</span></div>
+            <div class="c-nr"><b>0</b> / 2</div>
+            <div class="c-pts">441</div>
+            <div class="c-bm">2 · 5</div>
+          </div>
+          <div class="brow">
+            <div class="c-rank"><span class="rank-num">6</span></div>
+            <div class="c-who"><div class="avatar mom">M</div><span class="name">Mom</span></div>
+            <div class="c-nr"><b>0</b> / 1</div>
+            <div class="c-pts">398</div>
+            <div class="c-bm">1 · 3</div>
+          </div>
+        </div>
+
+        <div class="nights">
+          <div class="label">Recent Nights</div>
+          <div class="nights-row">
+            <div class="night">
+              <div class="avatar julie">J</div>
+              <div class="when">Thanksgiving</div>
+              <div class="who">Julie</div>
+            </div>
+            <div class="night">
+              <div class="avatar justin">J</div>
+              <div class="when">Dec 5</div>
+              <div class="who">Justin</div>
+            </div>
+            <div class="night">
+              <div class="avatar levi">L</div>
+              <div class="when">Dec 12</div>
+              <div class="who">Levi</div>
+            </div>
+            <div class="night">
+              <div class="avatar justin">J</div>
+              <div class="when">Dec 19</div>
+              <div class="who">Justin</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="cta gold">Start Season Game Night</button>
+          <button class="cta cream">Crown Champion (Christmas)</button>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </figure>
+
+    <figure class="shot" id="fig-trophy">
+      <figcaption>Screen 2 · Christmas Bunco Champion Trophy</figcaption>
+      <div class="phone trophy-bg" id="trophy">
+        <div class="rays" aria-hidden="true"></div>
+        <div class="status"><span class="time">9:41</span><div class="sys"><span class="signal"></span><span class="wifi"></span><span class="battery"></span></div></div>
+        <div class="topbar">
+          <div class="back" aria-hidden="true">‹</div>
+          <div class="mini-lockup"><span class="bunco">BUNCO</span><span class="together">Together</span></div>
+          <div class="chip">Sample preview</div>
+        </div>
+
+        <div class="trophy-art">
+          <div class="sparkles" aria-hidden="true">
+            <span class="sparkle" style="--s:12px; left:42px; top:28px;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+            <span class="sparkle" style="--s:8px; left:318px; top:22px; opacity:.7;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+            <span class="sparkle" style="--s:10px; left:48px; top:118px; opacity:.75;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+            <span class="sparkle" style="--s:7px; left:328px; top:96px; opacity:.8;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+            <span class="sparkle" style="--s:6px; left:86px; top:54px; opacity:.55;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+            <span class="sparkle" style="--s:5px; left:300px; top:140px; opacity:.5;">
+              <svg viewBox="0 0 12 12"><path fill="currentColor" d="M6 0 L7.1 4.9 L12 6 L7.1 7.1 L6 12 L4.9 7.1 L0 6 L4.9 4.9 Z"/></svg>
+            </span>
+          </div>
+
+          <svg class="trophy-svg" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gold Bunco championship trophy">
+            <defs>
+              <linearGradient id="gCup" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF6D4"/>
+                <stop offset="28%" stop-color="#F8E4A8"/>
+                <stop offset="62%" stop-color="#F0C14B"/>
+                <stop offset="100%" stop-color="#C48E10"/>
+              </linearGradient>
+              <linearGradient id="gCupSide" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8A6508"/>
+                <stop offset="22%" stop-color="#F0C14B"/>
+                <stop offset="50%" stop-color="#FFF1B8"/>
+                <stop offset="80%" stop-color="#F0C14B"/>
+                <stop offset="100%" stop-color="#8A6508"/>
+              </linearGradient>
+              <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8A6508"/>
+                <stop offset="35%" stop-color="#F0C14B"/>
+                <stop offset="55%" stop-color="#FFF1B8"/>
+                <stop offset="100%" stop-color="#A3740C"/>
+              </linearGradient>
+              <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F8E4A8"/>
+                <stop offset="45%" stop-color="#F0C14B"/>
+                <stop offset="100%" stop-color="#A3740C"/>
+              </linearGradient>
+              <linearGradient id="gCrown" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF6D4"/>
+                <stop offset="55%" stop-color="#F0C14B"/>
+                <stop offset="100%" stop-color="#C48E10"/>
+              </linearGradient>
+              <linearGradient id="gDie" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFF8DC"/>
+                <stop offset="100%" stop-color="#F0C14B"/>
+              </linearGradient>
+              <linearGradient id="gDieEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FFFBE8"/>
+                <stop offset="100%" stop-color="#C48E10"/>
+              </linearGradient>
+              <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="1.4" flood-color="#5C4408" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+
+            <!-- Holly, left of base -->
+            <g transform="translate(28,188)">
+              <ellipse cx="10" cy="10" rx="11" ry="6.5" fill="#1A684E" stroke="#0C3B2C" stroke-width="0.6" transform="rotate(-28 10 10)"/>
+              <ellipse cx="22" cy="11" rx="11" ry="6.5" fill="#165A43" stroke="#0C3B2C" stroke-width="0.6" transform="rotate(32 22 11)"/>
+              <circle cx="14.5" cy="16" r="2.3" fill="#C13225"/>
+              <circle cx="19" cy="15.2" r="2.1" fill="#E14A3A"/>
+              <circle cx="16.6" cy="19.2" r="2" fill="#C13225"/>
+              <circle cx="14.9" cy="15.3" r="0.6" fill="#FFD4CC" opacity="0.7"/>
+            </g>
+            <!-- Pine sprig, right of base -->
+            <g transform="translate(148,186)" fill="none" stroke="#3E9A74" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 24 L16 4" stroke-width="1.8" stroke="#2E7A5C"/>
+              <path d="M16 8 L6 14 M16 8 L26 14 M16 13 L5 20 M16 13 L27 20 M16 18 L8 24 M16 18 L24 24" stroke-width="1.7"/>
+              <path d="M16 8 L8 13 M16 8 L24 13 M16 13 L7 19 M16 13 L25 19" stroke="#7EC9A4" stroke-width="0.7" opacity="0.8"/>
+            </g>
+
+            <!-- Cup handles -->
+            <path d="M46 86 C18 88, 16 128, 52 132" fill="none" stroke="url(#gCupSide)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M154 86 C182 88, 184 128, 148 132" fill="none" stroke="url(#gCupSide)" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- Bowl -->
+            <path d="M48 82 C48 82, 52 138, 100 150 C148 138, 152 82, 152 82 Z" fill="url(#gCup)" stroke="#8A6508" stroke-width="1" filter="url(#soft)"/>
+            <path d="M60 96 C66 128, 84 140, 100 144 C116 140, 134 128, 140 96" fill="#C48E10" opacity="0.18"/>
+            <!-- Inner rim -->
+            <ellipse cx="100" cy="82" rx="54" ry="14" fill="#8A6508"/>
+            <ellipse cx="100" cy="80" rx="50" ry="12" fill="#5C4408"/>
+            <ellipse cx="100" cy="79" rx="50" ry="11" fill="url(#gCupSide)"/>
+            <ellipse cx="100" cy="77" rx="42" ry="8" fill="#6B4E0A"/>
+            <ellipse cx="92" cy="75" rx="16" ry="3.2" fill="#FFF6D4" opacity="0.28"/>
+
+            <!-- Stem -->
+            <path d="M90 148 L110 148 L107 174 L93 174 Z" fill="url(#gStem)"/>
+            <ellipse cx="100" cy="149" rx="12" ry="4" fill="#F8E4A8"/>
+            <ellipse cx="100" cy="174" rx="14" ry="5" fill="url(#gBase)"/>
+            <!-- Knop -->
+            <ellipse cx="100" cy="162" rx="11" ry="8" fill="url(#gCup)"/>
+            <ellipse cx="96" cy="160" rx="4" ry="2.4" fill="#FFF6D4" opacity="0.45"/>
+
+            <!-- Base -->
+            <ellipse cx="100" cy="206" rx="46" ry="9" fill="#8A6508"/>
+            <path d="M58 188 C58 198, 142 198, 142 188 L136 180 C136 186, 64 186, 64 180 Z" fill="url(#gBase)" stroke="#8A6508" stroke-width="0.8"/>
+            <ellipse cx="100" cy="188" rx="42" ry="8.5" fill="url(#gCupSide)"/>
+            <ellipse cx="100" cy="186" rx="34" ry="5" fill="#F8E4A8" opacity="0.35"/>
+            <text x="100" y="192" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="8.5" fill="#5C4408" letter-spacing="1.4">2026</text>
+
+            <!-- Three gold dice sitting in the cup -->
+            <g filter="url(#soft)">
+              <!-- left die, tilted -->
+              <g transform="translate(54,46) rotate(-16)">
+                <rect x="0" y="0" width="36" height="36" rx="8" fill="url(#gDie)" stroke="#C48E10" stroke-width="1.2"/>
+                <circle cx="10" cy="10" r="2.6" fill="#1A1612"/>
+                <circle cx="26" cy="10" r="2.6" fill="#1A1612"/>
+                <circle cx="10" cy="26" r="2.6" fill="#1A1612"/>
+                <circle cx="26" cy="26" r="2.6" fill="#1A1612"/>
+                <circle cx="18" cy="18" r="2.6" fill="#1A1612"/>
+              </g>
+              <!-- right die, tilted -->
+              <g transform="translate(110,47) rotate(18)">
+                <rect x="0" y="0" width="36" height="36" rx="8" fill="url(#gDie)" stroke="#C48E10" stroke-width="1.2"/>
+                <circle cx="11" cy="11" r="2.6" fill="#1A1612"/>
+                <circle cx="25" cy="25" r="2.6" fill="#1A1612"/>
+              </g>
+              <!-- center die, slightly larger -->
+              <g transform="translate(78,32) rotate(5)">
+                <rect x="0" y="0" width="44" height="44" rx="10" fill="url(#gDieEdge)" stroke="#A3740C" stroke-width="1.3"/>
+                <circle cx="12" cy="12" r="3" fill="#1A1612"/>
+                <circle cx="32" cy="12" r="3" fill="#1A1612"/>
+                <circle cx="12" cy="32" r="3" fill="#1A1612"/>
+                <circle cx="32" cy="32" r="3" fill="#1A1612"/>
+                <circle cx="12" cy="22" r="3" fill="#1A1612"/>
+                <circle cx="32" cy="22" r="3" fill="#1A1612"/>
+              </g>
+            </g>
+
+            <!-- Crown perched on the center die -->
+            <g transform="translate(100,18)" filter="url(#soft)">
+              <path d="M-22 10 L-18 -8 L-8 4 L0 -14 L8 4 L18 -8 L22 10 Z" fill="url(#gCrown)" stroke="#8A6508" stroke-width="0.9" stroke-linejoin="round"/>
+              <rect x="-22" y="9" width="44" height="6.5" rx="1.6" fill="#F8E4A8" stroke="#8A6508" stroke-width="0.7"/>
+              <rect x="-20.5" y="10.2" width="41" height="2.2" fill="#C48E10" opacity="0.35"/>
+              <circle cx="0" cy="-8" r="2.3" fill="#E14A3A"/>
+              <circle cx="-18" cy="-2" r="1.8" fill="#1F7A63"/>
+              <circle cx="18" cy="-2" r="1.8" fill="#1F7A63"/>
+              <circle cx="0" cy="-9.2" r="0.6" fill="#FFD4CC" opacity="0.8"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="champ-block">
+          <div class="ribbon">2026 Holiday Season Champion</div>
+          <div class="champ-who">
+            <div class="avatar lg justin">J</div>
+            <div class="nm">
+              <div class="label">Season champion</div>
+              <div class="name">Justin</div>
+            </div>
+          </div>
+          <div class="champ-stats"><b>4</b> Game Nights · <b>29</b> Rounds Won · <b>612</b> Pts · <b>5</b> Buncos</div>
+        </div>
+
+        <div class="awards">
+          <div class="award rounds">
+            <div class="cat">Most Rounds Won</div>
+            <div class="avatar justin">J</div>
+            <div class="who">Justin</div>
+            <div class="num">29</div>
+            <div class="unit">rounds</div>
+          </div>
+          <div class="award points">
+            <div class="cat">Most Cumulative Points</div>
+            <div class="avatar justin">J</div>
+            <div class="who">Justin</div>
+            <div class="num">612</div>
+            <div class="unit">points</div>
+          </div>
+          <div class="award buncos">
+            <div class="cat">Most Buncos</div>
+            <div class="avatar sarah">S</div>
+            <div class="who">Sarah</div>
+            <div class="num">6</div>
+            <div class="unit">buncos</div>
+          </div>
+          <div class="award minis">
+            <div class="cat">Most Mini Buncos</div>
+            <div class="avatar julie">J</div>
+            <div class="who">Julie</div>
+            <div class="num">9</div>
+            <div class="unit">minis</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="cta gold">Share Trophy Card</button>
+          <button class="cta ghost">Back to Leaderboard</button>
+        </div>
+        <div class="home-bar"></div>
+      </div>
+    </figure>
+  </div>
+
+<script>
+  const q = new URLSearchParams(location.search).get("shot");
+  if (q === "leaderboard" || q === "trophy") {
+    document.body.classList.add("shot");
+    const fig = document.getElementById("fig-" + q);
+    if (fig) fig.classList.add("target");
+  }
+</script>
+</body>
+</html>

@@ -245,6 +245,53 @@
     setTimeout(close, h.ms);
   }
 
+  // ---------- names used before (picker) ----------
+  const nameKey = (n) => String(n || '').trim().toLowerCase().slice(0, 18);
+  const cleanName = (n) => String(n || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 18);
+  const knownNames = () => store.get('bt.names', { names: [], aliases: {} });
+  async function loadNames() {
+    try { const r = await api('GET', '/api/names'); if (r.ok && r.data && Array.isArray(r.data.names)) store.set('bt.names', r.data); } catch (e) {}
+  }
+  // A typed name reuses the saved spelling of that person: merged nicknames go to their main name, same name in a different case reuses the existing one.
+  function resolveName(typed) {
+    const t = cleanName(typed); if (!t) return '';
+    const k = nameKey(t); const kn = knownNames();
+    if (kn.aliases && kn.aliases[k]) return kn.aliases[k];
+    const hit = (kn.names || []).find((x) => nameKey(x.name) === k);
+    return hit ? hit.name : t;
+  }
+  function nameSheetList() {
+    const q = ($('#namesearch') || { value: '' }).value; const qk = nameKey(cleanName(q));
+    const i = S.pickIdx; const s = S.setup;
+    const taken = new Map(); s.names.slice(0, s.n).forEach((n, j) => { if (j !== i && (n || '').trim()) taken.set(nameKey(n), j + 1); });
+    const all = (knownNames().names || []).map((x) => x.name);
+    const list = all.filter((n) => !qk || nameKey(n).includes(qk));
+    const resolved = resolveName(q);
+    const exact = qk && all.some((n) => nameKey(n) === nameKey(resolved));
+    const rowsHtml = list.map((n, j) => {
+      const t = taken.get(nameKey(n));
+      return `<div class="pick-row ${t ? 'taken' : ''} ${nameKey(s.names[i]) === nameKey(n) ? 'on' : ''}" data-act="usename" data-n="${esc(n)}">${av({ name: n, color: PALETTE[(i + j) % PALETTE.length] }, 'sm')}<div class="nm">${esc(n)}${t ? `<div class="tagline2">Already Player ${t}</div>` : ''}</div></div>`;
+    }).join('');
+    const add = qk && !exact ? `<div class="pick-row add-new" data-act="addname" data-n="${esc(cleanName(q))}"><div class="avatar sm plus">+</div><div class="nm">Add \u201C${esc(cleanName(q))}\u201D as a new name</div></div>` : '';
+    const empty = !list.length && !add ? `<p class="note">${all.length ? 'No match.' : 'No names yet. Type one above to add it.'}</p>` : '';
+    return add + rowsHtml + empty;
+  }
+  function openNameSheet(i) {
+    S.pickIdx = i;
+    const cur = (S.setup.names[i] || '').trim();
+    sheet(`<h3>Who\u2019s Player ${i + 1}?</h3><p>Pick a name from past games, or type a new one.</p>
+      <input id="namesearch" class="field search" placeholder="Search or add a name" maxlength="18" autocomplete="off" autocapitalize="words" enterkeyhint="done">
+      <div id="namelist" class="namelist">${nameSheetList()}</div>
+      <div class="row">${cur ? '<button class="cta ghost" data-act="clearname">Clear</button>' : ''}<button class="cta ghost" data-act="sheet-close">Cancel</button></div>`);
+    setTimeout(() => { const el = $('#namesearch'); if (el && window.matchMedia && !window.matchMedia('(pointer: coarse)').matches) el.focus(); }, 60);
+  }
+  function setPlayerName(name) {
+    const v = resolveName(name); if (!v) return;
+    const i = S.pickIdx; const dupe = S.setup.names.slice(0, S.setup.n).some((n, j) => j !== i && nameKey(n) === nameKey(v));
+    if (dupe) { toast(v + ' is already at the table. Add an initial if it\u2019s a different person.'); return; }
+    S.setup.names[i] = v; saveSetup(); closeSheet(); render();
+  }
+
   // ---------- setup (host, local until Start) ----------
   function newSetup(mode) {
     const s = { mode, n: 4, names: ['', '', '', ''], entry: 'everyone', teamsOn: false, teams: [], order: [], code: null };
@@ -443,8 +490,8 @@
   V['setup-players'] = () => {
     document.body.className = 'cream';
     const s = S.setup;
-    const rows = Array.from({ length: s.n }, (_, i) => `<div class="name-row">${av({ name: s.names[i] || String(i + 1), color: PALETTE[i % PALETTE.length] })}
-      <div style="flex:1"><span class="field-label">Player ${i + 1}</span><input class="field" data-name="${i}" value="${esc(s.names[i] || '')}" placeholder="Name" maxlength="18" autocomplete="off" enterkeyhint="next"></div></div>`).join('');
+    const rows = Array.from({ length: s.n }, (_, i) => `<div class="name-row pickable" data-act="pickname" data-i="${i}" role="button" tabindex="0">${av({ name: s.names[i] || String(i + 1), color: PALETTE[i % PALETTE.length] })}
+      <div style="flex:1;min-width:0"><span class="field-label">Player ${i + 1}</span><div class="field pickfield ${(s.names[i] || '').trim() ? '' : 'empty'}">${esc((s.names[i] || '').trim() || 'Tap to pick or add a name')}</div></div><span class="chev" aria-hidden="true">\u25BE</span></div>`).join('');
     return `<div class="phone cream-bg">${setupTop(0)}
       <h1>Who\u2019s playing?</h1><p class="lead">Add everyone at the table, then share the room code on FaceTime.</p>
       <div class="stepper-row"><div><span class="label">Players</span><span class="hint">2 to 12</span></div>
@@ -805,8 +852,8 @@
   const ACT = {
     go: (t) => go(t.dataset.view),
     home: () => { leaveGame(); go('home'); },
-    mode: (t) => { S.setup = newSetup(t.dataset.mode); saveSetup(); go('setup-players'); ensureRoom(); },
-    'resume-setup': () => { S.setup = store.get('bt.setup'); go('setup-players'); ensureRoom(); },
+    mode: (t) => { loadNames(); S.setup = newSetup(t.dataset.mode); saveSetup(); go('setup-players'); ensureRoom(); },
+    'resume-setup': () => { loadNames(); S.setup = store.get('bt.setup'); go('setup-players'); ensureRoom(); },
     resume: (t) => { openGame(t.dataset.code); render(); },
     n: (t) => { const s = S.setup; s.n = Math.max(2, Math.min(12, s.n + Number(t.dataset.d))); while (s.names.length < s.n) s.names.push(''); if (s.n < 4) s.teamsOn = false; saveSetup(); render(); },
     'setup-back': () => {
@@ -848,6 +895,10 @@
     share: () => share(S.code || (S.setup && S.setup.code)),
     sharesheet: () => shareSheet(false),
     'sheet-close': () => closeSheet(),
+    pickname: (t) => openNameSheet(Number(t.dataset.i)),
+    usename: (t) => setPlayerName(t.dataset.n),
+    addname: (t) => setPlayerName(t.dataset.n),
+    clearname: () => { S.setup.names[S.pickIdx] = ''; saveSetup(); closeSheet(); render(); },
     join: () => {
       const v = ($('#codein').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (v.length !== 6) { S.err = 'Room codes are 6 letters and numbers.'; render(); $('#codein').value = v; return; }
@@ -881,11 +932,14 @@
       S.setup.names[Number(i.dataset.name)] = i.value; saveSetup();
       const a = i.closest('.name-row').querySelector('.avatar'); if (a) a.textContent = initial(i.value || String(Number(i.dataset.name) + 1));
     }
+    if (i.id === 'namesearch') { const l = $('#namelist'); if (l) l.innerHTML = nameSheetList(); }
     if (i.id === 'codein') { const pos = i.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); if (i.value !== pos) i.value = pos; }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     const i = e.target;
+    if (i.classList && i.classList.contains('name-row') && i.dataset.i != null) { ACT.pickname(i); return; }
+    if (i.id === 'namesearch') { e.preventDefault(); const v = cleanName(i.value); if (v) setPlayerName(v); return; }
     if (i.id === 'codein') ACT.join();
     if (i.dataset && i.dataset.name != null) { const nx = document.querySelector(`[data-name="${Number(i.dataset.name) + 1}"]`); if (nx) nx.focus(); else i.blur(); }
     if (i.classList && i.classList.contains('team-name-input')) ACT.rename({ dataset: { t: i.dataset.teamname } });
@@ -926,6 +980,7 @@
     fonts.then(() => setTimeout(() => { splash.classList.add('gone'); setTimeout(() => splash.remove(), 600); }, seen ? 250 : 1700));
     sessionStorage.setItem('bt.splash', '1');
   }
+  loadNames();
   window.BT = { S, ACT, render }; // handy for testing
   boot();
 })();

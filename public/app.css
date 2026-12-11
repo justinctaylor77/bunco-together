@@ -373,3 +373,17 @@ button:active:not(:disabled), [data-act]:active { transform: translateY(1px); }
 #trophy .award .unit { font-size: 10px; font-weight: 700; color: var(--ink-soft); }
 #trophy .actions, #leaderboard .actions { position: relative; z-index: 2; }
 #trophy .cta, #leaderboard .cta { color: var(--ink); }
+
+/* Name picker */
+.name-row.pickable { cursor: pointer; }
+.name-row.pickable:active { transform: scale(.99); }
+.name-row .pickfield { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.name-row .pickfield.empty { color: #B9AE9F; font-weight: 600; }
+.name-row .chev { color: var(--ink-faint); font-size: 16px; padding: 0 4px; }
+.sheet input.field.search { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--line); background: #fff; font-size: 17px; font-weight: 700; outline: none; color: var(--ink); }
+.sheet input.field.search:focus { border-color: var(--teal); }
+.sheet .namelist { margin-top: 12px; max-height: 42vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.sheet .namelist .pick-row.taken { opacity: .45; }
+.sheet .namelist .pick-row.add-new { border: 2px dashed var(--teal); background: #EEF6F2; }
+.avatar.plus { background: var(--teal); color: #fff; font-size: 20px; }
+.sheet .namelist .note { text-align: center; margin: 12px 0; }
