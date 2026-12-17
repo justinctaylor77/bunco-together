@@ -429,6 +429,44 @@
           "gameWin": true
         }
       ]
+    },
+    {
+      "id": "N8JPA6:1",
+      "code": "N8JPA6",
+      "gameNo": 1,
+      "mode": "lightning",
+      "teams": false,
+      "endedAt": 1797469484500,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Granny Lou",
+          "color": "#1F7A63",
+          "points": 20,
+          "rounds": 0,
+          "bunco": 0,
+          "mini": 0,
+          "gameWin": false
+        },
+        {
+          "name": "Justin",
+          "color": "#C45B4A",
+          "points": 29,
+          "rounds": 2,
+          "bunco": 0,
+          "mini": 0,
+          "gameWin": false
+        },
+        {
+          "name": "Connie",
+          "color": "#C48E10",
+          "points": 52,
+          "rounds": 4,
+          "bunco": 0,
+          "mini": 4,
+          "gameWin": true
+        }
+      ]
     }
   ]
 }
