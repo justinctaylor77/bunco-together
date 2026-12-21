@@ -525,6 +525,35 @@
           "gameWin": false
         }
       ]
+    },
+    {
+      "id": "NBATZM:1",
+      "code": "NBATZM",
+      "gameNo": 1,
+      "mode": "flash",
+      "teams": false,
+      "endedAt": 1797891315074,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Robert",
+          "color": "#1F7A63",
+          "points": 89,
+          "rounds": 6,
+          "bunco": 0,
+          "mini": 4,
+          "gameWin": false
+        },
+        {
+          "name": "Connie",
+          "color": "#C45B4A",
+          "points": 105,
+          "rounds": 6,
+          "bunco": 1,
+          "mini": 4,
+          "gameWin": true
+        }
+      ]
     }
   ]
 }
