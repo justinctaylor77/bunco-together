@@ -554,6 +554,35 @@
           "gameWin": true
         }
       ]
+    },
+    {
+      "id": "HQ378A:1",
+      "code": "HQ378A",
+      "gameNo": 1,
+      "mode": "flash",
+      "teams": false,
+      "endedAt": 1797978225500,
+      "endedEarly": false,
+      "players": [
+        {
+          "name": "Connie",
+          "color": "#1F7A63",
+          "points": 73,
+          "rounds": 4,
+          "bunco": 0,
+          "mini": 3,
+          "gameWin": false
+        },
+        {
+          "name": "Robert",
+          "color": "#C45B4A",
+          "points": 110,
+          "rounds": 8,
+          "bunco": 1,
+          "mini": 7,
+          "gameWin": true
+        }
+      ]
     }
   ]
 }
